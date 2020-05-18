@@ -10,7 +10,7 @@ Ajax函数接受两个参数：
 
 > Ajax函数 -> aj物体 -> XMLHttpRequest物体
 
-关于waitId需要说明一点：从使用它的代码
+关于waitId需要说明一点：对它指明的DOM有个要求。从使用它的代码
 ```javascript
 aj.waitId.style.display = '';
 aj.waitId.innerHTML = '<span><img src="' + IMGDIR + '/loading.gif" class="vm"> ' + aj.loading + '</span>';
