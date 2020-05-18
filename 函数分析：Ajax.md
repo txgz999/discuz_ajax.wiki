@@ -15,7 +15,7 @@ Ajax函数接受两个参数：
 aj.waitId.style.display = '';
 aj.waitId.innerHTML = '<span><img src="' + IMGDIR + '/loading.gif" class="vm"> ' + aj.loading + '</span>';
 ```
-可以看出，让waitId指明的DOM元素显示在浏览器里是通过还原它的本来的display风格来实现的，所以它不能用于带有display值为none的DOM元素，比如ajaxpost用来显示等待状态的ajaxwaitid元素。参见 https://stackoverflow.com/questions/7420109/what-does-style-display-actually-do 的讨论。做为对比，[showloading](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L533)函数显示ajaxwaitid指明的DOM元素的代码是这样的：
+可以看出，让waitId指明的DOM元素显示在浏览器里是通过还原它原本的display风格来实现的，所以它不能用于带有display值为none的DOM元素，比如ajaxpost用来显示等待状态的ajaxwaitid元素。参见 https://stackoverflow.com/questions/7420109/what-does-style-display-actually-do 的讨论。做为对比，[showloading](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L533)函数显示ajaxwaitid指明的DOM元素的代码是这样的：
 ```javascript
 function showloading(display, waiting) {
     var display = display ? display : 'block';
