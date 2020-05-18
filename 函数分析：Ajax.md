@@ -10,6 +10,21 @@ Ajax函数接受两个参数：
 
 > Ajax函数 -> aj物体 -> XMLHttpRequest物体
 
+关于waitId需要说明一点：从使用它的代码
+```javascript
+aj.waitId.style.display = '';
+aj.waitId.innerHTML = '<span><img src="' + IMGDIR + '/loading.gif" class="vm"> ' + aj.loading + '</span>';
+```
+可以看出，让waitId指明的DOM元素显示在浏览器里是通过还原它的本来的display风格来实现的，所以它不能用于带有display值为none的DOM元素，比如ajaxpost用来显示等待状态的ajaxwaitid元素。参见 https://stackoverflow.com/questions/7420109/what-does-style-display-actually-do 的讨论。做为对比，[showloading](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L533)函数显示ajaxwaitid的代码是这样的：
+```javascript
+function showloading(display, waiting) {
+    var display = display ? display : 'block';
+    var waiting = waiting ? waiting : '请稍候...';
+    $('ajaxwaitid').innerHTML = waiting;
+    $('ajaxwaitid').style.display = display;
+}
+```
+
 Ajax函数的两个参数值直接就赋给了aj物体，另外aj物体还提供了若干个设置方法：
 1. setLoading：字符串，用来显示浏览器处在等待服务器回复状态，默认值是"请稍候..."
 1. setRecvType: 字符串，代表服务器回复格式。所以这个格式可以在调用Ajax函数时提供，也可以等Ajax函数返回aj物件后再提供
