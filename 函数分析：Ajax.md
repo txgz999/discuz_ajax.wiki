@@ -40,7 +40,7 @@ aj.get 接受两个参数：
    1. 已经将格式包装去掉后的服务器返回内容的字符串
    2. aj物体，以便于resultHandle使用它的性质或方法，如果resultHandle只需要处理服务器返回内容，就不需要使用这个参数值了。在Discuz源码里几乎不使用
 
-下面一个例子出自定义在文件 statis/js/home.js 里的函数 comment_add，该函数在新评论提交成功后用AJAX的方法得到显示新评论的HTML内容加入到网页中的评论列表里去：
+下面一个例子出自定义在文件 statis/js/home.js 里的函数 [comment_add](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/home.js#L614)，该函数在新评论提交成功后用AJAX的方法得到显示新评论的HTML内容加入到网页中的评论列表里去：
 ```javascript
 var x = new Ajax();
 x.get('home.php?mod=misc&ac=ajax&op=comment&inajax=1&cid='+id, function(s){
