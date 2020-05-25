@@ -20,7 +20,8 @@ aj.waitId.innerHTML = '<span><img src="' + IMGDIR + '/loading.gif" class="vm"> '
 ```
 可以看出，让waitId指明的DOM元素显示在浏览器里是通过还原它原本的display风格来实现的，所以这种办法要求该元素不能带有display值为none的设置值，比如ajaxpost用来显示等待状态的ajaxwaitid元素就不适合用在这里，因为在 template/default/common/common.css 里设置了它的display风格为none：
 ```css
-#ajaxwaitid { display: none; position: absolute; right: 0; top: 0; z-index: 1; padding: 0 5px; background: #D00; color: {LIGHTLINK}; }
+#ajaxwaitid { display: none; position: absolute; right: 0; top: 0; z-index: 1; 
+ padding: 0 5px; background: #D00; color: {LIGHTLINK}; }
 ```
 参见 https://stackoverflow.com/questions/7420109/what-does-style-display-actually-do 的讨论。做为对比，[showloading](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L533)函数显示ajaxwaitid指明的DOM元素时是让调用者指明显示时应该用的display风格，默认为block：
 ```javascript
