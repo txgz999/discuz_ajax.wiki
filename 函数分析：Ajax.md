@@ -35,8 +35,8 @@ function showloading(display, waiting) {
 
 Ajax函数的两个参数值直接就赋给了aj物体，另外aj物体还提供了若干个设置方法：
 1. setLoading：字符串，用来显示浏览器处在等待服务器回复状态，默认值是"请稍候..."
-1. setRecvType: 字符串，代表服务器回复格式。所以这个格式可以在调用Ajax函数时提供，也可以等Ajax函数返回aj物件后再提供
-1. setWaitId: 字符串，显示浏览器处于等待服务器回复状态的DOM元素的标识符。所以这个元素可以在调用Ajax函数时提供，也可以等Ajax函数返回aj物件后再提供
+1. setRecvType: 字符串，代表服务器回复格式。所以这个格式既可以在调用Ajax函数时就提供，也可以等Ajax函数返回aj物件后再提供
+1. setWaitId: 字符串，显示浏览器处于等待服务器回复状态的DOM元素的标识符。所以这个元素也是既可以在调用Ajax函数时就提供，也可以等Ajax函数返回aj物件后再提供
 
 aj物体在它提供AJAX功能的方法被调用时，会向服务器发送AJAX请求targetUrl，在等待回复期间，它会在由waitId指明的DOM元素里显示浏览器正处于等待服务器回复的状态，显示的内容是一个名为loading.gif的图片和由loading指明的字符串。而在得到服务器回复后它就按rectType指明的格式将回复的内容提取出来，交给resultHandle来处理。
 
