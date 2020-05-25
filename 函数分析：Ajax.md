@@ -12,6 +12,11 @@ Ajax函数接受两个参数：
 
 > Ajax函数 -> aj物体 -> XMLHttpRequest物体
 
+Ajax函数的两个参数值直接就赋给了aj物体，另外aj物体还提供了若干个设置方法：
+1. setLoading：字符串，用来显示浏览器处在等待服务器回复状态，默认值是"请稍候..."
+1. setRecvType: 字符串，代表服务器回复格式。所以这个格式既可以在调用Ajax函数时就提供，也可以等Ajax函数返回aj物件后再提供
+1. setWaitId: 字符串，显示浏览器处于等待服务器回复状态的DOM元素的标识符。所以这个元素也是既可以在调用Ajax函数时就提供，也可以等Ajax函数返回aj物件后再提供
+
 关于waitId需要说明一点：对它指明的DOM有个要求。从使用它的代码
 ```javascript
 aj.waitId.style.display = '';
@@ -33,13 +38,6 @@ function showloading(display, waiting) {
 }
 ```
 
-Ajax函数的两个参数值直接就赋给了aj物体，另外aj物体还提供了若干个设置方法：
-1. setLoading：字符串，用来显示浏览器处在等待服务器回复状态，默认值是"请稍候..."
-1. setRecvType: 字符串，代表服务器回复格式。所以这个格式既可以在调用Ajax函数时就提供，也可以等Ajax函数返回aj物件后再提供
-1. setWaitId: 字符串，显示浏览器处于等待服务器回复状态的DOM元素的标识符。所以这个元素也是既可以在调用Ajax函数时就提供，也可以等Ajax函数返回aj物件后再提供
-
-aj物体在它提供AJAX功能的方法被调用时，会向服务器发送AJAX请求targetUrl，在等待回复期间，它会在由waitId指明的DOM元素里显示浏览器正处于等待服务器回复的状态，显示的内容是一个名为loading.gif的图片和由loading指明的字符串。而在得到服务器回复后它就按rectType指明的格式将回复的内容提取出来，交给resultHandle来处理。
-
 aj物体提供AJAX功能的方法有四个：get，post，getJSON 和 getHTML。
 
 ##### 使用AJAX Get功能
@@ -49,6 +47,8 @@ aj.get 接受两个参数：
 1. resultHandle：这是一个在处理服务器回复时会被调用的函数，它接受两个参数：
    1. 已经将格式包装去掉后的服务器返回内容的字符串
    2. aj物体，以便于resultHandle使用它的性质或方法，如果resultHandle只需要处理服务器返回内容，就不需要使用这个参数值了。在Discuz源码里几乎不使用
+
+aj物体在它的get被调用时，会向服务器发送AJAX请求targetUrl，在等待回复期间，它会在由waitId指明的DOM元素里显示浏览器正处于等待服务器回复的状态，显示的内容是一个名为loading.gif的图片和由loading指明的字符串。而在得到服务器回复后它就按rectType指明的格式将回复的内容提取出来，交给resultHandle来处理。
 
 下面一个例子出自定义在文件 statis/js/home.js 里的函数 [comment_add](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/home.js#L614)，该函数在新评论提交成功后用AJAX的方法得到显示新评论的HTML内容加入到网页中的评论列表里去：
 ```javascript
