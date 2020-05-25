@@ -34,6 +34,8 @@ aj物体在它提供AJAX功能的方法被调用时，会向服务器发送AJAX�
 
 aj物体提供AJAX功能的方法有四个：get，post，getJSON 和 getHTML。
 
+##### 使用AJAX Get功能
+
 aj.get 接受两个参数：
 1. targetUrl: AJAX请求得到的资源的路径，这是个必须提供的参数值
 1. resultHandle：这是一个在处理服务器回复时会被调用的函数，它接受两个参数：
@@ -47,8 +49,9 @@ x.get('home.php?mod=misc&ac=ajax&op=comment&inajax=1&cid='+id, function(s){
     newdl.innerHTML = s;
 });
 ```
-从这个例子可见，如果回复仅仅是HLML内容，用 aj.get 将该内容加入网页是很方便的。缺点是在这段代码允许期间页面上没有显示浏览器正在等待服务器返回内容，所以只适用于服务器能很快回复的情形。
+从这个例子可见，如果回复仅仅是HLML内容，用 aj.get 将该内容加入网页是很方便的。这段代码的缺点在于在它运行期间页面上没有显示浏览器正在等待服务器返回内容，所以只适用于服务器能很快回复的情形。
 
+##### 使用AJAX Post功能
 
 aj.post 接受三个参数，第一和第三个参数和 aj.get 里的两个参数作用相同
 1. targetUrl
