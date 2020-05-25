@@ -23,7 +23,7 @@ aj.waitId.innerHTML = '<span><img src="' + IMGDIR + '/loading.gif" class="vm"> '
 #ajaxwaitid { display: none; position: absolute; right: 0; top: 0; z-index: 1; 
  padding: 0 5px; background: #D00; color: {LIGHTLINK}; }
 ```
-参见 https://stackoverflow.com/questions/7420109/what-does-style-display-actually-do 的讨论。做为对比，[showloading](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L533)函数显示ajaxwaitid指明的DOM元素时是让调用者指明显示时应该用的display风格，默认为block：
+参见 https://stackoverflow.com/questions/7420109/what-does-style-display-actually-do 的讨论。做为对比，[showloading](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L533)函数显示ajaxwaitid指明的DOM元素时就允许调用者指明显示时该用的display风格，默认为block：
 ```javascript
 function showloading(display, waiting) {
     var display = display ? display : 'block';
